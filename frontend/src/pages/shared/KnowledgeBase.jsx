@@ -133,7 +133,7 @@ export default function KnowledgeBase() {
             </p>
 
             <p className="detail-muted">
-              Published by {selectedArticle.author_name}
+              Written by {selectedArticle.author_name}
             </p>
 
             <p className="detail-muted">

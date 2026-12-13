@@ -22,4 +22,35 @@ export const knowledgeApi = {
 
     return response.data;
   },
+
+  async create(data) {
+    const response = await api.post("articles/", data);
+
+    return response.data;
+  },
+
+  async update(id, data) {
+    const response = await api.patch(
+      `articles/${id}/`,
+      data
+    );
+
+    return response.data;
+  },
+
+  async publish(id) {
+    const response = await api.post(
+      `articles/${id}/publish/`
+    );
+
+    return response.data;
+  },
+
+  async unpublish(id) {
+    const response = await api.post(
+      `articles/${id}/unpublish/`
+    );
+
+    return response.data;
+  },
 };

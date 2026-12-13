@@ -20,6 +20,40 @@ async function fetchAllPages(endpoint) {
 }
 
 export const ticketApi = {
+    async categories() {
+    return fetchAllPages("categories/");
+  },
+
+  async priorities() {
+    return fetchAllPages("priorities/");
+  },
+
+  async agents() {
+    return fetchAllPages("auth/agents/");
+  },
+
+  async classify(id, category, priority) {
+    const response = await api.post(
+      `tickets/${id}/classify/`,
+      { category, priority }
+    );
+    return response.data;
+  },
+
+  async assign(id, agent) {
+    const response = await api.post(
+      `tickets/${id}/assign/`,
+      { agent }
+    );
+    return response.data;
+  },
+
+  async escalate(id) {
+    const response = await api.post(
+      `tickets/${id}/escalate/`
+    );
+    return response.data;
+  },
     // Acknowledge a ticket
   async acknowledge(id) {
     const response = await api.post(

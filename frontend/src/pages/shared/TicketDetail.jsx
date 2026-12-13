@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams,useLocation  } from "react-router-dom";
 import {
   ArrowLeft,
   Clock,
@@ -9,6 +9,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 
+import TeamLeadTicketActions from "../../components/TeamLeadTicketActions";
 import TicketAttachments from "../../components/TicketAttachments";
 import { ticketApi } from "../../api/tickets";
 import { useAuth } from "../../context/AuthContext";
@@ -25,6 +26,7 @@ function formatDate(value) {
 export default function TicketDetail() {
   const { id } = useParams();
   const { user } = useAuth();
+  const location = useLocation();
 
   const [ticket, setTicket] = useState(null);
   const [comments, setComments] = useState([]);
@@ -46,7 +48,23 @@ export default function TicketDetail() {
     ADMIN: "/admin/tickets",
   };
 
-  const backPath = ticketListPaths[user.role];
+  const allowedOrigins  = {
+    "/teamlead/sla": "Back to SLA Monitoring",
+    "/teamlead/assignments": "Back to Agent Assignment",
+  };
+  const origin = location.state?.from;
+
+  const hasValidOrigin =
+     user.role === "TEAM_LEAD" &&
+     Object.hasOwn(allowedOrigins, origin);
+
+  const backPath = hasValidOrigin
+    ? origin
+    : ticketListPaths[user.role];
+
+  const backLabel = hasValidOrigin
+  ? allowedOrigins[origin]
+  : "Back to Tickets";
 
   useEffect(() => {
     let cancelled = false;
@@ -203,7 +221,7 @@ setIsInternal(false);
       <div className="ticket-page">
         <Link to={backPath} className="text-link back-link">
           <ArrowLeft size={18} />
-          Back to Tickets
+          {backLabel}
         </Link>
 
         <div className="page-error" role="alert">
@@ -217,7 +235,7 @@ setIsInternal(false);
     <div className="ticket-page">
       <Link to={backPath} className="text-link back-link">
         <ArrowLeft size={18} />
-        Back to Tickets
+        {backLabel}
       </Link>
 
       <div className="page-heading">
@@ -398,6 +416,16 @@ setIsInternal(false);
       {/* Ticket information sidebar */}
 
         <aside className="ticket-detail-sidebar">
+            {["TEAM_LEAD", "ADMIN"].includes(user.role) && (
+  <TeamLeadTicketActions
+    key={ticket.id}
+    ticket={ticket}
+    onUpdate={async (updatedTicket) => {
+      setTicket(updatedTicket);
+      setComments(await ticketApi.comments(id));
+    }}
+  />
+)}
             {user.role === "AGENT" && (
   <AgentTicketActions
     key={ticket.id}

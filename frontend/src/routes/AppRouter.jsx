@@ -8,7 +8,15 @@ import CustomerDashboard from "../pages/customer/CustomerDashboard";
 import ProtectedRoute from "./ProtectedRoute";
 import PublicRoute from "./PublicRoute";
 
-
+import KnowledgeBaseManagement from "../pages/shared/KnowledgeBaseManagement";
+import SLAPolicyManagement from "../pages/admin/SLAPolicyManagement";
+import PriorityManagement from "../pages/admin/PriorityManagement";
+import CategoryManagement from "../pages/admin/CategoryManagement";
+import AdminDashboard from "../pages/admin/AdminDashboard";
+import ServiceMetrics from "../pages/shared/ServiceMetrics";
+import SLAMonitoring from "../pages/teamlead/SLAMonitoring";
+import AgentAssignment from "../pages/teamlead/AgentAssignment";
+import TeamLeadDashboard from "../pages/teamlead/TeamLeadDashboard";
 import AgentDashboard from "../pages/agent/AgentDashboard";
 import TicketDetail from "../pages/shared/TicketDetail";
 import KnowledgeBase from "../pages/shared/KnowledgeBase";
@@ -56,11 +64,11 @@ export default function AppRouter() {
               path="tickets/:id"
               element={<TicketDetail />}
             />
-            <Route 
+            <Route
               path="knowledge-base"
               element={<KnowledgeBase />}
             />
-           
+
           </Route>
         </Route>
 
@@ -78,9 +86,9 @@ export default function AppRouter() {
               path="tickets/:id"
               element={<TicketDetail />}
             />
-            <Route 
+            <Route
               path="knowledge-base"
-              element={<KnowledgeBase />}
+              element={<KnowledgeBaseManagement />}
             />
             <Route
               path="tickets"
@@ -88,8 +96,8 @@ export default function AppRouter() {
             />
           </Route>
         </Route>
-        
-      
+
+
 
         {/* Team Lead workspace */}
 
@@ -99,7 +107,31 @@ export default function AppRouter() {
           <Route path="/teamlead" element={<DashboardLayout />}>
             <Route
               path="dashboard"
-              element={<DashboardPlaceholder />}
+              element={<TeamLeadDashboard />}
+            />
+            <Route
+              path="tickets/:id"
+              element={<TicketDetail />}
+            />
+            <Route
+              path="knowledge-base"
+              element={<KnowledgeBaseManagement />}
+            />
+            <Route
+              path="tickets"
+              element={<MyTickets />}
+            />
+            <Route
+              path="assignments"
+              element={<AgentAssignment />}
+              />
+            <Route
+              path="sla"
+              element={<SLAMonitoring />}
+            />
+            <Route
+              path="metrics"
+              element={<ServiceMetrics />}
             />
           </Route>
         </Route>
@@ -112,8 +144,45 @@ export default function AppRouter() {
           <Route path="/admin" element={<DashboardLayout />}>
             <Route
               path="dashboard"
-              element={<DashboardPlaceholder />}
+              element={<AdminDashboard />}
             />
+            <Route
+              path="tickets/:id"
+              element={<TicketDetail />}
+            />
+            <Route
+              path="knowledge-base"
+              element={<KnowledgeBaseManagement />}
+            />
+            <Route
+              path="tickets"
+              element={<MyTickets />}
+            />
+            <Route
+              path="assignments"
+              element={<AgentAssignment />}
+              />
+            <Route
+              path="sla"
+              element={<SLAMonitoring />}
+            />
+            <Route
+              path="metrics"
+              element={<ServiceMetrics />}
+            />
+            <Route
+              path="categories"
+              element={<CategoryManagement />}
+            />
+            <Route
+              path="priorities"
+              element={<PriorityManagement />}
+            />
+            <Route
+              path="sla-policies"
+              element={<SLAPolicyManagement />}
+            />
+
           </Route>
         </Route>
 
