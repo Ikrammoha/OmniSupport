@@ -14,6 +14,7 @@ import { ticketApi } from "../../api/tickets";
 import { useAuth } from "../../context/AuthContext";
 import "../../styles/tickets.css";
 import TicketSurvey from "../../components/TicketSurvey";
+import AgentTicketActions from "../../components/AgentTicketActions";
 
 function formatDate(value) {
   return value
@@ -28,6 +29,7 @@ export default function TicketDetail() {
   const [ticket, setTicket] = useState(null);
   const [comments, setComments] = useState([]);
   const [reply, setReply] = useState("");
+  const [isInternal, setIsInternal] = useState(false);
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -112,10 +114,20 @@ export default function TicketDetail() {
     setSending(true);
 
     try {
-      await ticketApi.reply(id, reply.trim());
+      await ticketApi.reply(
+  id,
+  reply.trim(),
+  !isCustomer && isInternal
+);
 
       setReply("");
-      setSuccess("Reply sent successfully.");
+      setSuccess(
+  isInternal
+    ? "Internal note saved successfully."
+    : "Reply sent successfully."
+);
+
+setIsInternal(false);
 
       try {
         const [updatedTicket, updatedComments] =
@@ -324,9 +336,21 @@ export default function TicketDetail() {
                   </div>
                 )}
 
-                <label htmlFor="ticket-reply">
-                  Write a reply
-                </label>
+               {!isCustomer && (
+  <label className="internal-note-option">
+    <input
+      type="checkbox"
+      checked={isInternal}
+      disabled={sending}
+      onChange={(e) => setIsInternal(e.target.checked)}
+    />
+    Internal note — hidden from customers
+  </label>
+)}
+
+<label htmlFor="ticket-reply">
+  {isInternal ? "Write an internal note" : "Write a reply"}
+</label>
 
                 <textarea
                   id="ticket-reply"
@@ -348,7 +372,11 @@ export default function TicketDetail() {
                     disabled={sending}
                   >
                                      <Send size={17} />
-                  {sending ? "Sending..." : "Send Reply"}
+                  {sending
+                    ? "Saving..."
+                    : isInternal
+                       ? "Save Internal Note"
+                       : "Send Reply"}
                 </button>
               </div>
             </form>
@@ -370,6 +398,16 @@ export default function TicketDetail() {
       {/* Ticket information sidebar */}
 
         <aside className="ticket-detail-sidebar">
+            {user.role === "AGENT" && (
+  <AgentTicketActions
+    key={ticket.id}
+    ticket={ticket}
+    onUpdate={async (updatedTicket) => {
+      setTicket(updatedTicket);
+      setComments(await ticketApi.comments(id));
+    }}
+  />
+)}
             {isCustomer && ticket.status === "RESOLVED" && (
   <section className="content-card">
     <div className="card-heading">

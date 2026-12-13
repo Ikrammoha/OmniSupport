@@ -20,6 +20,30 @@ async function fetchAllPages(endpoint) {
 }
 
 export const ticketApi = {
+    // Acknowledge a ticket
+  async acknowledge(id) {
+    const response = await api.post(
+      `tickets/${id}/acknowledge/`
+    );
+    return response.data;
+  },
+
+  // Start troubleshooting
+  async startWork(id) {
+    const response = await api.post(
+      `tickets/${id}/start-work/`
+    );
+    return response.data;
+  },
+
+  // Resolve a ticket
+  async resolve(id, resolution) {
+    const response = await api.post(
+      `tickets/${id}/resolve/`,
+      { resolution }
+    );
+    return response.data;
+  },
   // List tickets
   async list(params = {}) {
     const response = await api.get("tickets/", { params });

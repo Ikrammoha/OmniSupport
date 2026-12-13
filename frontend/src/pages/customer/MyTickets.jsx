@@ -1,11 +1,21 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Search, Plus, Ticket } from "lucide-react";
+import { useAuth } from "../../context/AuthContext";
 
 import { ticketApi } from "../../api/tickets";
 import "../../styles/tickets.css";
 
 export default function MyTickets() {
+  const { user } = useAuth();
+  const isCustomer = user.role === "CUSTOMER";
+
+  const workspace = {
+    CUSTOMER: "customer",
+    AGENT: "agent",
+    TEAM_LEAD: "teamlead",
+    ADMIN: "admin",
+  }[user.role];
   const [tickets, setTickets] = useState([]);
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
@@ -55,20 +65,33 @@ export default function MyTickets() {
 
   return (
     <div className="ticket-page">
-      <div className="page-heading">
-        <div>
-          <h1>My Tickets</h1>
-          <p>View and track all your support requests.</p>
-        </div>
+  <div className="page-heading">
+    <div>
+      <h1>
+        {isCustomer
+          ? "My Tickets"
+          : user.role === "AGENT"
+            ? "Assigned Tickets"
+            : "All Tickets"}
+      </h1>
 
-        <Link
-          to="/customer/tickets/create"
-          className="primary-button"
-        >
-          <Plus size={18} />
-          Create Ticket
-        </Link>
-      </div>
+      <p>
+        {isCustomer
+          ? "View and track all your support requests."
+          : "View, search and manage support tickets."}
+      </p>
+    </div>
+
+    {isCustomer && (
+      <Link
+        to="/customer/tickets/create"
+        className="primary-button"
+      >
+        <Plus size={18} />
+        Create Ticket
+      </Link>
+    )}
+  </div>
 
       <section className="content-card">
         <div className="ticket-filters">
@@ -131,6 +154,7 @@ export default function MyTickets() {
                   <tr>
                     <th>Ticket ID</th>
                     <th>Subject</th>
+                    {!isCustomer && <th>Customer</th>}
                     <th>Status</th>
                     <th>Priority</th>
                     <th>Created</th>
@@ -144,6 +168,7 @@ export default function MyTickets() {
                       <td>#{ticket.id}</td>
 
                       <td>{ticket.subject}</td>
+                      {!isCustomer && <td>{ticket.customer_name}</td>}
 
                       <td>
                         <span
@@ -166,7 +191,7 @@ export default function MyTickets() {
                       <td>
                         <Link
                           className="text-link"
-                          to={`/customer/tickets/${ticket.id}`}
+                          to={`/${workspace}/tickets/${ticket.id}`}
                         >
                           View Details
                         </Link>

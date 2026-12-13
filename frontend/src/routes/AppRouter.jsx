@@ -9,6 +9,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import PublicRoute from "./PublicRoute";
 
 
+import AgentDashboard from "../pages/agent/AgentDashboard";
 import TicketDetail from "../pages/shared/TicketDetail";
 import KnowledgeBase from "../pages/shared/KnowledgeBase";
 import MyTickets from "../pages/customer/MyTickets";
@@ -71,10 +72,24 @@ export default function AppRouter() {
           <Route path="/agent" element={<DashboardLayout />}>
             <Route
               path="dashboard"
-              element={<DashboardPlaceholder />}
+              element={<AgentDashboard />}
+            />
+            <Route
+              path="tickets/:id"
+              element={<TicketDetail />}
+            />
+            <Route 
+              path="knowledge-base"
+              element={<KnowledgeBase />}
+            />
+            <Route
+              path="tickets"
+              element={<MyTickets />}
             />
           </Route>
         </Route>
+        
+      
 
         {/* Team Lead workspace */}
 
