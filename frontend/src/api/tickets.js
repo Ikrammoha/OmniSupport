@@ -1,0 +1,124 @@
+import api from "./client";
+
+async function fetchAllPages(endpoint) {
+  let page = 1;
+  let results = [];
+
+  while (true) {
+    const response = await api.get(endpoint, {
+      params: { page },
+    });
+
+    results = [...results, ...response.data.results];
+
+    if (!response.data.next) {
+      return results;
+    }
+
+    page += 1;
+  }
+}
+
+export const ticketApi = {
+  // List tickets
+  async list(params = {}) {
+    const response = await api.get("tickets/", { params });
+    return response.data;
+  },
+
+  // Retrieve one ticket
+  async retrieve(id) {
+    const response = await api.get(`tickets/${id}/`);
+    return response.data;
+  },
+
+  // Create a ticket
+  async create(data) {
+    const response = await api.post("tickets/", data);
+    return response.data;
+  },
+
+  // Retrieve ticket comments
+  async comments(id) {
+    return fetchAllPages(`tickets/${id}/comments/`);
+  },
+
+  // Send a reply or internal note
+  async reply(id, body, isInternal = false) {
+    const response = await api.post(
+      `tickets/${id}/comments/`,
+      {
+        body,
+        is_internal: isInternal,
+      }
+    );
+
+    return response.data;
+  },
+
+  // Retrieve attachments
+  async attachments(id) {
+    return fetchAllPages(`tickets/${id}/attachments/`);
+  },
+
+  // Upload an attachment
+  async uploadAttachment(id, file) {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const response = await api.post(
+      `tickets/${id}/attachments/`,
+      formData
+    );
+
+    return response.data;
+  },
+
+  // Download an attachment
+  async downloadAttachment(id, attachmentId) {
+    const response = await api.get(
+      `tickets/${id}/attachments/${attachmentId}/download/`,
+      {
+        responseType: "blob",
+      }
+    );
+
+    return response.data;
+  },
+
+  // Close a resolved ticket
+  async close(id) {
+    const response = await api.post(
+      `tickets/${id}/close/`
+    );
+
+    return response.data;
+  },
+
+  // Retrieve a satisfaction survey
+  async getSurvey(id) {
+    try {
+      const response = await api.get(
+        `tickets/${id}/survey/`
+      );
+
+      return response.data;
+    } catch (error) {
+      if (error.response?.status === 404) {
+        return null;
+      }
+
+      throw error;
+    }
+  },
+
+  // Submit a satisfaction survey
+  async submitSurvey(id, data) {
+    const response = await api.post(
+      `tickets/${id}/survey/`,
+      data
+    );
+
+    return response.data;
+  },
+};
