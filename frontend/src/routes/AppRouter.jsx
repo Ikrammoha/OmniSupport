@@ -1,38 +1,96 @@
+import { lazy, Suspense } from "react";
+
 import {
   BrowserRouter,
   Routes,
   Route,
   Navigate,
 } from "react-router-dom";
-import CustomerDashboard from "../pages/customer/CustomerDashboard";
+
 import ProtectedRoute from "./ProtectedRoute";
 import PublicRoute from "./PublicRoute";
-
-import KnowledgeBaseManagement from "../pages/shared/KnowledgeBaseManagement";
-import SLAPolicyManagement from "../pages/admin/SLAPolicyManagement";
-import PriorityManagement from "../pages/admin/PriorityManagement";
-import CategoryManagement from "../pages/admin/CategoryManagement";
-import AdminDashboard from "../pages/admin/AdminDashboard";
-import ServiceMetrics from "../pages/shared/ServiceMetrics";
-import SLAMonitoring from "../pages/teamlead/SLAMonitoring";
-import AgentAssignment from "../pages/teamlead/AgentAssignment";
-import TeamLeadDashboard from "../pages/teamlead/TeamLeadDashboard";
-import AgentDashboard from "../pages/agent/AgentDashboard";
-import TicketDetail from "../pages/shared/TicketDetail";
-import KnowledgeBase from "../pages/shared/KnowledgeBase";
-import MyTickets from "../pages/customer/MyTickets";
-import Login from "../pages/auth/Login";
 import DashboardLayout from "../layouts/DashboardLayout";
-import DashboardPlaceholder from "../pages/shared/DashboardPlaceholder";
+import Login from "../pages/auth/Login";
 import Unauthorized from "../pages/shared/Unauthorized";
-import CreateTicket from "../pages/customer/CreateTicket";
-
 import { ROLES } from "../utils/roles";
+
+// Customer workspace
+const CustomerDashboard = lazy(() =>
+  import("../pages/customer/CustomerDashboard")
+);
+
+const CreateTicket = lazy(() =>
+  import("../pages/customer/CreateTicket")
+);
+
+const MyTickets = lazy(() =>
+  import("../pages/customer/MyTickets")
+);
+
+// Agent workspace
+const AgentDashboard = lazy(() =>
+  import("../pages/agent/AgentDashboard")
+);
+
+// Team Lead workspace
+const TeamLeadDashboard = lazy(() =>
+  import("../pages/teamlead/TeamLeadDashboard")
+);
+
+const AgentAssignment = lazy(() =>
+  import("../pages/teamlead/AgentAssignment")
+);
+
+const SLAMonitoring = lazy(() =>
+  import("../pages/teamlead/SLAMonitoring")
+);
+
+// Administrator workspace
+const AdminDashboard = lazy(() =>
+  import("../pages/admin/AdminDashboard")
+);
+
+const CategoryManagement = lazy(() =>
+  import("../pages/admin/CategoryManagement")
+);
+
+const PriorityManagement = lazy(() =>
+  import("../pages/admin/PriorityManagement")
+);
+
+const SLAPolicyManagement = lazy(() =>
+  import("../pages/admin/SLAPolicyManagement")
+);
+
+// Shared pages
+const TicketDetail = lazy(() =>
+  import("../pages/shared/TicketDetail")
+);
+
+const KnowledgeBase = lazy(() =>
+  import("../pages/shared/KnowledgeBase")
+);
+
+const KnowledgeBaseManagement = lazy(() =>
+  import("../pages/shared/KnowledgeBaseManagement")
+);
+
+const ServiceMetrics = lazy(() =>
+  import("../pages/shared/ServiceMetrics")
+);
 
 export default function AppRouter() {
   return (
     <BrowserRouter>
-      <Routes>
+      <Suspense
+        fallback={
+          <div className="route-loading" role="status">
+            <div className="route-spinner"></div>
+            <p>Loading page...</p>
+          </div>
+        }
+      >
+        <Routes>
         <Route
           path="/"
           element={<Navigate to="/login" replace />}
@@ -195,7 +253,8 @@ export default function AppRouter() {
           path="*"
           element={<Navigate to="/" replace />}
         />
-      </Routes>
+              </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

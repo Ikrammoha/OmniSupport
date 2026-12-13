@@ -658,3 +658,286 @@ class TicketCommunicationTests(APITestCase):
             Survey.objects.filter(ticket=self.ticket).count(),
             1
         )
+class SettingsPermissionTests(APITestCase):
+
+    @classmethod
+    def setUpTestData(cls):
+
+        cls.admin = User.objects.create_user(
+            username="settings_admin",
+            role=User.Role.ADMIN,
+        )
+
+        cls.lead = User.objects.create_user(
+            username="settings_lead",
+            role=User.Role.TEAM_LEAD,
+        )
+
+        cls.agent = User.objects.create_user(
+            username="settings_agent",
+            role=User.Role.AGENT,
+        )
+
+        cls.customer = User.objects.create_user(
+            username="settings_customer",
+            role=User.Role.CUSTOMER,
+        )
+
+        cls.category = Category.objects.create(
+            name="Technical Support",
+            description="Technical issues",
+        )
+
+        cls.priority = Priority.objects.create(
+            name=Priority.Name.LOW
+            if hasattr(Priority, "Name")
+            else "LOW",
+            description="Minor issues",
+        )
+
+        cls.sla = SLA.objects.create(
+            priority=cls.priority,
+            response_time_minutes=480,
+            resolution_time_minutes=2880,
+        )
+
+    def test_admin_can_create_category(self):
+
+        self.client.force_authenticate(user=self.admin)
+
+        response = self.client.post(
+            "/api/v1/categories/",
+            {
+                "name": "Network Support",
+                "description": "Network issues",
+            },
+            format="json",
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_201_CREATED,
+        )
+
+        self.assertTrue(
+            Category.objects.filter(
+                name="Network Support"
+            ).exists()
+        )
+
+    def test_admin_can_update_category(self):
+
+        self.client.force_authenticate(user=self.admin)
+
+        response = self.client.patch(
+            f"/api/v1/categories/{self.category.id}/",
+            {"name": "IT Support"},
+            format="json",
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_200_OK,
+        )
+
+        self.category.refresh_from_db()
+        self.assertEqual(self.category.name, "IT Support")
+
+    def test_admin_can_update_priority(self):
+
+        self.client.force_authenticate(user=self.admin)
+
+        response = self.client.patch(
+            f"/api/v1/priorities/{self.priority.id}/",
+            {"description": "Updated priority description"},
+            format="json",
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_200_OK,
+        )
+
+        self.priority.refresh_from_db()
+
+        self.assertEqual(
+            self.priority.description,
+            "Updated priority description",
+        )
+
+    def test_admin_can_update_sla(self):
+
+        self.client.force_authenticate(user=self.admin)
+
+        response = self.client.patch(
+            f"/api/v1/sla-policies/{self.sla.id}/",
+            {"response_time_minutes": 360},
+            format="json",
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_200_OK,
+        )
+
+        self.sla.refresh_from_db()
+
+        self.assertEqual(
+            self.sla.response_time_minutes,
+            360,
+        )
+
+    def test_non_admin_users_cannot_create_category(self):
+
+        for user in [self.lead, self.agent, self.customer]:
+
+            with self.subTest(role=user.role):
+
+                self.client.force_authenticate(user=user)
+
+                response = self.client.post(
+                    "/api/v1/categories/",
+                    {"name": "Unauthorized Category"},
+                    format="json",
+                )
+
+                self.assertEqual(
+                    response.status_code,
+                    status.HTTP_403_FORBIDDEN,
+                )
+
+        self.assertFalse(
+            Category.objects.filter(
+                name="Unauthorized Category"
+            ).exists()
+        )
+
+    def test_non_admin_users_cannot_update_category(self):
+
+        for user in [self.lead, self.agent, self.customer]:
+
+            with self.subTest(role=user.role):
+
+                self.client.force_authenticate(user=user)
+
+                response = self.client.patch(
+                    f"/api/v1/categories/{self.category.id}/",
+                    {"name": "Unauthorized Change"},
+                    format="json",
+                )
+
+                self.assertEqual(
+                    response.status_code,
+                    status.HTTP_403_FORBIDDEN,
+                )
+
+        self.category.refresh_from_db()
+
+        self.assertEqual(
+            self.category.name,
+            "Technical Support",
+        )
+
+    def test_non_admin_users_cannot_update_priority(self):
+
+        for user in [self.lead, self.agent, self.customer]:
+
+            with self.subTest(role=user.role):
+
+                self.client.force_authenticate(user=user)
+
+                response = self.client.patch(
+                    f"/api/v1/priorities/{self.priority.id}/",
+                    {"description": "Unauthorized Change"},
+                    format="json",
+                )
+
+                self.assertEqual(
+                    response.status_code,
+                    status.HTTP_403_FORBIDDEN,
+                )
+
+        self.priority.refresh_from_db()
+
+        self.assertEqual(
+            self.priority.description,
+            "Minor issues",
+        )
+
+    def test_non_admin_users_cannot_update_sla(self):
+
+        for user in [self.lead, self.agent, self.customer]:
+
+            with self.subTest(role=user.role):
+
+                self.client.force_authenticate(user=user)
+
+                response = self.client.patch(
+                    f"/api/v1/sla-policies/{self.sla.id}/",
+                    {"response_time_minutes": 60},
+                    format="json",
+                )
+
+                self.assertEqual(
+                    response.status_code,
+                    status.HTTP_403_FORBIDDEN,
+                )
+
+        self.sla.refresh_from_db()
+
+        self.assertEqual(
+            self.sla.response_time_minutes,
+            480,
+        )
+
+    def test_invalid_sla_duration_is_rejected(self):
+
+        self.client.force_authenticate(user=self.admin)
+
+        response = self.client.patch(
+            f"/api/v1/sla-policies/{self.sla.id}/",
+            {
+                "response_time_minutes": 360,
+                "resolution_time_minutes": 120,
+            },
+            format="json",
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_400_BAD_REQUEST,
+        )
+
+        self.sla.refresh_from_db()
+
+        self.assertEqual(
+            self.sla.response_time_minutes,
+            480,
+        )
+
+        self.assertEqual(
+            self.sla.resolution_time_minutes,
+            2880,
+        )
+
+    def test_zero_sla_duration_is_rejected(self):
+
+        self.client.force_authenticate(user=self.admin)
+
+        response = self.client.patch(
+            f"/api/v1/sla-policies/{self.sla.id}/",
+            {"response_time_minutes": 0},
+            format="json",
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_400_BAD_REQUEST,
+        )
+
+        self.sla.refresh_from_db()
+
+        self.assertEqual(
+            self.sla.response_time_minutes,
+            480,
+        )
