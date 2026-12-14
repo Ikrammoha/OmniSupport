@@ -1,3 +1,4 @@
+import { getComplianceColor } from "../../utils/sla";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -72,7 +73,10 @@ export default function TeamLeadDashboard() {
               ? "N/A"
               : `${metrics.sla.compliance_rate}%`,
           icon: CheckCircle,
-          color: "green",
+         color: getComplianceColor(
+         metrics.sla.compliance_rate
+
+           ),
         },
       ]
     : [];

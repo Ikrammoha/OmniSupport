@@ -1,3 +1,4 @@
+import { getComplianceColor } from "../../utils/sla";
 import { useEffect, useState } from "react";
 import {
   Ticket,
@@ -311,7 +312,7 @@ export default function ServiceMetrics() {
                   : `${metrics.sla.compliance_rate}%`
               }
               icon={CheckCircle}
-              color="green"
+              color={getComplianceColor(metrics.sla.compliance_rate)}
             />
           </div>
 

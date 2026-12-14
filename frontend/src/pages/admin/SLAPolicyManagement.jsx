@@ -187,18 +187,19 @@ export default function SLAPolicyManagement() {
     }
   }
 
-  function formatDuration(minutes) {
-    if (minutes < 60) {
-      return `${minutes} min`;
-    }
-
-    const hours = Math.floor(minutes / 60);
-    const remaining = minutes % 60;
-
-    return remaining
-      ? `${hours} hrs ${remaining} min`
-      : `${hours} hrs`;
+function formatDuration(minutes) {
+  if (minutes < 60) {
+    return `${minutes} min`;
   }
+
+  const hours = Math.floor(minutes / 60);
+  const remaining = minutes % 60;
+  const unit = hours === 1 ? "hr" : "hrs";
+
+  return remaining
+    ? `${hours} ${unit} ${remaining} min`
+    : `${hours} ${unit}`;
+}
 
   return (
     <div className="ticket-page">
@@ -409,76 +410,79 @@ export default function SLAPolicyManagement() {
           </div>
         ) : (
           <div className="table-wrapper">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>Priority</th>
-                  <th>Response Time</th>
-                  <th>Resolution Time</th>
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
+           <table className="data-table management-table">
+  <thead>
+    <tr>
+      <th>Priority</th>
+      <th>Response Time</th>
+      <th>Resolution Time</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
 
-              <tbody>
-                {policies.map((policy) => (
-                  <tr key={policy.id}>
-                    <td>
-                      <strong>
-                        {policy.priority_name}
-                      </strong>
-                    </td>
+  <tbody>
+    {policies.map((policy) => (
+      <tr key={policy.id}>
+        <td data-label="Priority">
+          <strong>{policy.priority_name}</strong>
+        </td>
 
-                    <td>
-                      {formatDuration(
-                        policy.response_time_minutes
-                      )}
-                      <br />
-                      <small>
-                        {policy.response_time_minutes} min
-                      </small>
-                    </td>
+        <td data-label="Response Time">
+          <div>
+            {formatDuration(policy.response_time_minutes)}
 
-                    <td>
-                      {formatDuration(
-                        policy.resolution_time_minutes
-                      )}
-                      <br />
-                      <small>
-                        {policy.resolution_time_minutes} min
-                      </small>
-                    </td>
+            {policy.response_time_minutes >= 60 && (
+              <>
+                <br />
+                <small>
+                  {policy.response_time_minutes} min
+                </small>
+              </>
+            )}
+          </div>
+        </td>
 
-                    <td>
-                      <span
-                        className={`status-badge ${
-                          policy.is_active
-                            ? "resolved"
-                            : "closed"
-                        }`}
-                      >
-                        {policy.is_active
-                          ? "Active"
-                          : "Inactive"}
-                      </span>
-                    </td>
+        <td data-label="Resolution Time">
+          <div>
+            {formatDuration(policy.resolution_time_minutes)}
 
-                    <td>
-                      <button
-                        className="secondary-button"
-                        onClick={() =>
-                          openEditForm(policy)
-                        }
-                        disabled={saving}
-                      >
-                        <Pencil size={16} />
-                        Edit
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            {policy.resolution_time_minutes >= 60 && (
+              <>
+                <br />
+                <small>
+                  {policy.resolution_time_minutes} min
+                </small>
+              </>
+            )}
+          </div>
+        </td>
+
+        <td data-label="Status">
+          <span
+            className={`status-badge ${
+              policy.is_active ? "resolved" : "closed"
+            }`}
+          >
+            {policy.is_active ? "Active" : "Inactive"}
+          </span>
+        </td>
+
+        <td data-label="Action">
+          <button
+            type="button"
+            className="secondary-button"
+            onClick={() => openEditForm(policy)}
+            disabled={saving}
+          >
+            <Pencil size={16} />
+            Edit
+          </button>
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
           </div>
         )}
       </div>

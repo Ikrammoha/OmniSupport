@@ -1,3 +1,4 @@
+import { getComplianceColor } from "../../utils/sla";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -133,7 +134,11 @@ export default function SLAMonitoring() {
           ? `${metrics.sla.compliance_rate}%`
           : "N/A",
       icon: CheckCircle,
-      color: "green",
+      color: getComplianceColor(
+
+    metrics?.sla.compliance_rate
+
+  ),
     },
   ];
 

@@ -340,7 +340,7 @@ export default function CategoryManagement() {
           </div>
         ) : (
           <div className="table-wrapper">
-            <table className="data-table">
+            <table className="data-table management-table">
               <thead>
                 <tr>
                   <th>ID</th>
@@ -352,48 +352,46 @@ export default function CategoryManagement() {
               </thead>
 
               <tbody>
-                {categories.map((category) => (
-                  <tr key={category.id}>
-                    <td>#{category.id}</td>
+  {categories.map((category) => (
+    <tr key={category.id}>
+      <td data-label="ID">#{category.id}</td>
 
-                    <td>
-                      <strong>{category.name}</strong>
-                    </td>
+      <td data-label="Category">
+        <strong>{category.name}</strong>
+      </td>
 
-                    <td>
-                      {category.description || "—"}
-                    </td>
+      <td data-label="Description">
+        {category.description || "—"}
+      </td>
 
-                    <td>
-                      <span
-                        className={`status-badge ${
-                          category.is_active
-                            ? "resolved"
-                            : "closed"
-                        }`}
-                      >
-                        {category.is_active
-                          ? "Active"
-                          : "Inactive"}
-                      </span>
-                    </td>
+      <td data-label="Status">
+        <span
+          className={`status-badge ${
+            category.is_active
+              ? "resolved"
+              : "closed"
+          }`}
+        >
+          {category.is_active
+            ? "Active"
+            : "Inactive"}
+        </span>
+      </td>
 
-                    <td>
-                      <button
-                        type="button"
-                        className="secondary-button"
-                        disabled={saving}
-                        onClick={() =>
-                          openEditForm(category)
-                        }
-                      >
-                        <Pencil size={15} />
-                        Edit
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
+      <td data-label="Action">
+        <button
+          type="button"
+          className="secondary-button"
+          disabled={saving}
+          onClick={() => openEditForm(category)}
+        >
+          <Pencil size={15} />
+          Edit
+        </button>
+      </td>
+    </tr>
+  ))}
+</tbody>
             </table>
           </div>
         )}

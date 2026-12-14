@@ -194,51 +194,52 @@ export default function PriorityManagement() {
           </div>
         ) : (
           <div className="table-wrapper">
-            <table className="data-table">
-              <thead>
+           <table className="data-table management-table">
+               <thead>
                 <tr>
-                  <th>ID</th>
-                  <th>Priority Level</th>
-                  <th>Description</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
+      <            th>ID</th>
+                   <th>Priority Level</th>
+                   <th>Description</th>
+                   <th>Action</th>
+                   </tr>
+               </thead>
 
-              <tbody>
-                {priorities.map((priority) => (
-                  <tr key={priority.id}>
-                    <td>#{priority.id}</td>
+               <tbody>
+                 {priorities.map((priority) => (
+                    <tr key={priority.id}>
+                      <td data-label="ID">#{priority.id}</td>
 
-                    <td>
-                      <span
-                        className={`priority-label priority-${priority.name.toLowerCase()}`}
+                      <td data-label="Priority">
+                        <span
+                          className={`priority-label priority-${priority.name.toLowerCase()}`}
                       >
-                        <Flag size={14} />
+                          <Flag size={14} />
 
-                        {priority.display_name ||
-                          priority.name}
-                      </span>
-                    </td>
+                          {priority.display_name ||
+                            priority.name}
+                         </span>
+                      </td>
 
-                    <td>
-                      {priority.description ||
-                        "No description"}
-                    </td>
+                      <td data-label="Description">
+                         {priority.description ||
+                           "No description"}
+                      </td>
 
-                    <td>
-                      <button
-                        className="secondary-button"
-                        onClick={() => handleEdit(priority)}
-                        disabled={saving}
-                      >
-                        <Pencil size={15} />
+                       <td data-label="Action">
+                        <button
+                          className="secondary-button"
+                          onClick={() => handleEdit(priority)}
+                          disabled={saving}
+                        >
+                         <Pencil size={15} />
                         Edit
                       </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                     </td>
+                    </tr>
+
+        ))}
+                 </tbody>
+              </table>
           </div>
         )}
       </div>
