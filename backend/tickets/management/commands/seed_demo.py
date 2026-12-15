@@ -1,4 +1,5 @@
 import getpass
+from django.core.management import call_command
 
 from knowledgebase.models import KBArticle
 from django.core.management.base import BaseCommand, CommandError
@@ -38,7 +39,10 @@ class Command(BaseCommand):
         except ValidationError as error:
             raise CommandError(" ".join(error.messages))
 
+        call_command("seed_data")
+
         customers = [
+            ("customer01", "Ali", "Mohamed"),
             ("customer02", "Amina", "Hassan"),
             ("customer03", "Omar", "Ali"),
             ("customer04", "Sarah", "Ahmed"),
@@ -46,6 +50,7 @@ class Command(BaseCommand):
         ]
 
         agents = [
+            ("agent01", "Ahmed", "Hassan"),
             ("agent02", "Hassan", "Ibrahim"),
             ("agent03", "Maryam", "Abdi"),
         ]
@@ -143,7 +148,37 @@ class Command(BaseCommand):
             ).order_by("id")
         )
 
-        lead = User.objects.get(username="lead01")
+        lead, created = User.objects.get_or_create(
+            username="lead01",
+            defaults={
+                "first_name": "Fatima",
+                "last_name": "Ahmed",
+                "email": "lead01@example.com",
+                "role": User.Role.TEAM_LEAD,
+            }
+        )
+
+        if created:
+            lead.set_password(password)
+            lead.save()
+
+        admin, created = User.objects.get_or_create(
+            username="admin",
+            defaults={
+                "first_name": "Demo",
+                "last_name": "Administrator",
+                "email": "admin@example.com",
+                "role": User.Role.ADMIN,
+            }
+        )
+
+        if created:
+            admin.set_password(password)
+            admin.save()
+
+        self.stdout.write(
+            self.style.SUCCESS("Team lead and administrator are ready.")
+        )
 
         now = timezone.now()
 
@@ -297,7 +332,7 @@ class Command(BaseCommand):
                     is_internal=False,
                 )
 
-            if ticket.status in [
+            if ticket.assigned_agent and ticket.status in [
                 Ticket.Status.IN_PROGRESS,
                 Ticket.Status.ESCALATED,
             ]:
