@@ -26,7 +26,7 @@ from django.urls import path, include
 
 urlpatterns = [
     path("api/v1/health/", health_check, name="health-check"),
-    path("admin/", admin.site.urls),
+    path("django-admin/", admin.site.urls),
 
     path("api/v1/auth/", include("accounts.urls")),
 

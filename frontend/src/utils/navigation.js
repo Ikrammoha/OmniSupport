@@ -98,6 +98,11 @@ export const navigation = {
       icon: Ticket,
     },
     {
+      label: "User Management",
+      path: "/admin/users",
+      icon: Users,
+    },
+    {
       label: "Categories",
       path: "/admin/categories",
       icon: Tags,

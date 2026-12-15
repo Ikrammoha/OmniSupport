@@ -11,6 +11,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import PublicRoute from "./PublicRoute";
 import DashboardLayout from "../layouts/DashboardLayout";
 import Login from "../pages/auth/Login";
+import Register from "../pages/auth/Register";
 import Unauthorized from "../pages/shared/Unauthorized";
 import { ROLES } from "../utils/roles";
 
@@ -46,6 +47,10 @@ const SLAMonitoring = lazy(() =>
 );
 
 // Administrator workspace
+const UserManagement = lazy(() =>
+  import("../pages/admin/UserManagement")
+);
+
 const AdminDashboard = lazy(() =>
   import("../pages/admin/AdminDashboard")
 );
@@ -98,6 +103,7 @@ export default function AppRouter() {
 
         <Route element={<PublicRoute />}>
           <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
         </Route>
 
         {/* Customer workspace */}
@@ -227,6 +233,10 @@ export default function AppRouter() {
             <Route
               path="metrics"
               element={<ServiceMetrics />}
+            />
+            <Route
+              path="users"
+              element={<UserManagement />}
             />
             <Route
               path="categories"

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Eye,
   EyeOff,
@@ -17,6 +17,7 @@ import "../../styles/login.css";
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -70,6 +71,12 @@ export default function Login() {
           <p className="login-description">
             Sign in to access your workspace.
           </p>
+
+          {location.state?.registrationSuccess && (
+            <div className="login-success" role="status">
+              {location.state.registrationSuccess}
+            </div>
+          )}
 
           {error && (
             <div className="login-error" role="alert">
@@ -152,6 +159,11 @@ export default function Login() {
               )}
             </button>
           </form>
+
+          <p className="auth-switch">
+            Don't have an account?{" "}
+            <Link to="/register">Sign up</Link>
+          </p>
 
           <footer className="login-footer">
             OmniSupport | Powered by OmniTeckno

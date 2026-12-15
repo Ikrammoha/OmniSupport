@@ -1270,3 +1270,37 @@ textarea.form-control {
     justify-self: start;
   }
 }
+
+
+/* User Management */
+
+.user-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.users-table td {
+  overflow-wrap: anywhere;
+}
+
+.users-table {
+  min-width: 850px;
+}
+
+@media (max-width: 768px) {
+  .users-table.management-table,
+  .users-table.management-table td {
+    min-width: 0;
+  }
+
+  .user-actions {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 420px) {
+  .user-actions {
+    justify-content: flex-start;
+  }
+}
