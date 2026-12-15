@@ -149,7 +149,7 @@ export default function MyTickets() {
         ) : (
           <>
             <div className="table-wrapper">
-              <table className="data-table">
+              <table className="data-table management-table responsive-ticket-table">
                 <thead>
                   <tr>
                     <th>Ticket ID</th>
@@ -165,12 +165,12 @@ export default function MyTickets() {
                 <tbody>
                   {tickets.map((ticket) => (
                     <tr key={ticket.id}>
-                      <td>#{ticket.id}</td>
+                      <td data-label="Ticket ID">#{ticket.id}</td>
 
-                      <td>{ticket.subject}</td>
-                      {!isCustomer && <td>{ticket.customer_name}</td>}
+                      <td data-label="Subject">{ticket.subject}</td>
+                      {!isCustomer && <td data-label="Customer">{ticket.customer_name}</td>}
 
-                      <td>
+                      <td data-label="Status">
                         <span
                           className={`status-badge ${ticket.status.toLowerCase()}`}
                         >
@@ -178,17 +178,17 @@ export default function MyTickets() {
                         </span>
                       </td>
 
-                      <td>
+                      <td data-label="Priority">
                         {ticket.priority_name || "Pending"}
                       </td>
 
-                      <td>
+                      <td data-label="Created">
                         {new Date(
                           ticket.created_at
                         ).toLocaleDateString()}
                       </td>
 
-                      <td>
+                      <td data-label="Action">
                         <Link
                           className="text-link"
                           to={`/${workspace}/tickets/${ticket.id}`}

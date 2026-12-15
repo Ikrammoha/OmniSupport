@@ -1304,3 +1304,24 @@ textarea.form-control {
     justify-content: flex-start;
   }
 }
+
+/* Responsive ticket and assignment tables */
+
+@media (max-width: 768px) {
+  .responsive-ticket-table,
+  .responsive-ticket-table td {
+    min-width: 0;
+  }
+
+  .responsive-ticket-table .assignment-select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .responsive-ticket-table .text-link,
+  .responsive-ticket-table .primary-button {
+    justify-self: start;
+    max-width: 100%;
+  }
+}

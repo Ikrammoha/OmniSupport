@@ -196,7 +196,7 @@ export default function AgentAssignment() {
           </div>
         ) : (
           <div className="table-wrapper">
-            <table className="data-table">
+            <table className="data-table management-table responsive-ticket-table">
               <thead>
                 <tr>
                   <th>Ticket</th>
@@ -211,7 +211,7 @@ export default function AgentAssignment() {
               <tbody>
                 {filteredTickets.map((ticket) => (
                   <tr key={ticket.id}>
-                    <td>
+                    <td data-label="Ticket">
                       <Link
                         className="text-link"
                         to={`/teamlead/tickets/${ticket.id}`}
@@ -221,9 +221,9 @@ export default function AgentAssignment() {
                       </Link>
                     </td>
 
-                    <td>{ticket.subject}</td>
+                    <td data-label="Subject">{ticket.subject}</td>
 
-                    <td>
+                    <td data-label="Status">
                       <span
                         className={`status-badge ${ticket.status.toLowerCase()}`}
                       >
@@ -231,11 +231,11 @@ export default function AgentAssignment() {
                       </span>
                     </td>
 
-                    <td>
+                    <td data-label="Current Agent">
                       {ticket.agent_name || "Unassigned"}
                     </td>
 
-                    <td>
+                    <td data-label="Select Agent">
                       <select
                         className="form-control assignment-select"
                         aria-label={`Select agent for ticket ${ticket.id}`}
@@ -267,7 +267,7 @@ export default function AgentAssignment() {
                       </select>
                     </td>
 
-                    <td>
+                    <td data-label="Action">
                       <button
                         className="primary-button"
                         disabled={
