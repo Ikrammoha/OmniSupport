@@ -237,7 +237,7 @@ export default function SLAMonitoring() {
           </div>
         ) : (
           <div className="table-wrapper">
-            <table className="data-table sla-table">
+            <table className="data-table sla-table management-table">
               <thead>
                 <tr>
                   <th>Ticket</th>
@@ -257,14 +257,15 @@ export default function SLAMonitoring() {
 
                   return (
                     <tr key={ticket.id}>
-                      <td>#{ticket.id}</td>
-                      <td>{ticket.subject}</td>
-                      <td>
+                      <td data-label="Ticket">#{ticket.id}</td>
+                      <td data-label="Subject">{ticket.subject}</td>
+                      <td data-label="Agent">
                         {ticket.agent_name || "Unassigned"}
                       </td>
-                      <td>{ticket.priority_name}</td>
+                      <td data-label="Priority">{ticket.priority_name}</td>
 
                       <td
+                        data-label="Response Deadline"
                         className={
                           ticket.response_breached
                             ? "sla-overdue"
@@ -275,6 +276,7 @@ export default function SLAMonitoring() {
                       </td>
 
                       <td
+                        data-label="Resolution Deadline"
                         className={
                           ticket.resolution_breached
                             ? "sla-overdue"
@@ -284,7 +286,7 @@ export default function SLAMonitoring() {
                         {formatDate(ticket.resolution_due_at)}
                       </td>
 
-                      <td>
+                      <td data-label="SLA Status">
                         <span
                           className={`status-badge ${
                             slaStatus === "BREACHED"
@@ -302,7 +304,7 @@ export default function SLAMonitoring() {
                         </span>
                       </td>
 
-                      <td>
+                      <td data-label="Action">
                         <Link
                           className="text-link"
                           to={`/teamlead/tickets/${ticket.id}`}

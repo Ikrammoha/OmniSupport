@@ -1256,3 +1256,17 @@ textarea.form-control {
   background: #f1f5f9;
   color: #64748b;
 }
+
+
+/* Responsive SLA Monitoring */
+
+@media (max-width: 768px) {
+  .sla-table.management-table,
+  .sla-table.management-table td {
+    min-width: 0;
+  }
+
+  .sla-table.management-table .text-link {
+    justify-self: start;
+  }
+}
