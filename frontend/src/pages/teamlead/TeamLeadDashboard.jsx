@@ -177,7 +177,7 @@ export default function TeamLeadDashboard() {
               </div>
             ) : (
               <div className="table-wrapper">
-                <table className="data-table">
+                <table className="data-table management-table responsive-ticket-table">
                   <thead>
                     <tr>
                       <th>Ticket ID</th>
@@ -192,14 +192,14 @@ export default function TeamLeadDashboard() {
                   <tbody>
                     {tickets.map((ticket) => (
                       <tr key={ticket.id}>
-                        <td>#{ticket.id}</td>
-                        <td>{ticket.subject}</td>
-                        <td>{ticket.customer_name}</td>
-                        <td>
+                        <td data-label="Ticket ID">#{ticket.id}</td>
+                        <td data-label="Subject">{ticket.subject}</td>
+                        <td data-label="Customer">{ticket.customer_name}</td>
+                        <td data-label="Agent">
                           {ticket.agent_name || "Unassigned"}
                         </td>
 
-                        <td>
+                        <td data-label="Status">
                           <span
                             className={`status-badge ${ticket.status.toLowerCase()}`}
                           >
@@ -207,7 +207,7 @@ export default function TeamLeadDashboard() {
                           </span>
                         </td>
 
-                        <td>
+                        <td data-label="Action">
                           <Link
                             to={`/${workspace}/tickets/${ticket.id}`}
                             className="text-link"

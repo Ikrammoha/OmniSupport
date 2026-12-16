@@ -162,7 +162,7 @@ export default function AgentDashboard() {
               </div>
             ) : (
               <div className="table-wrapper">
-                <table className="data-table">
+                <table className="data-table management-table responsive-ticket-table">
                   <thead>
                     <tr>
                       <th>Ticket ID</th>
@@ -178,11 +178,11 @@ export default function AgentDashboard() {
                   <tbody>
                     {tickets.slice(0, 5).map((ticket) => (
                       <tr key={ticket.id}>
-                        <td>#{ticket.id}</td>
-                        <td>{ticket.subject}</td>
-                        <td>{ticket.customer_name}</td>
+                        <td data-label="Ticket ID">#{ticket.id}</td>
+                        <td data-label="Subject">{ticket.subject}</td>
+                        <td data-label="Customer">{ticket.customer_name}</td>
 
-                        <td>
+                        <td data-label="Status">
                           <span
                             className={`status-badge ${ticket.status.toLowerCase()}`}
                           >
@@ -190,11 +190,11 @@ export default function AgentDashboard() {
                           </span>
                         </td>
 
-                        <td>
+                        <td data-label="Priority">
                           {ticket.priority_name || "Pending"}
                         </td>
 
-                        <td>
+                        <td data-label="SLA">
                           <span
                             className={`status-badge ${
                               ticket.sla_breached
@@ -208,7 +208,7 @@ export default function AgentDashboard() {
                           </span>
                         </td>
 
-                        <td>
+                        <td data-label="Action">
                           <Link
                             to={`/agent/tickets/${ticket.id}`}
                             className="text-link"

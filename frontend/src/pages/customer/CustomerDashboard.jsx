@@ -159,7 +159,7 @@ export default function CustomerDashboard() {
               </div>
             ) : (
               <div className="table-wrapper">
-                <table className="data-table">
+                <table className="data-table management-table responsive-ticket-table">
                   <thead>
                     <tr>
                       <th>Ticket ID</th>
@@ -173,11 +173,11 @@ export default function CustomerDashboard() {
                   <tbody>
                     {recentTickets.map((ticket) => (
                       <tr key={ticket.id}>
-                        <td>#{ticket.id}</td>
+                        <td data-label="Ticket ID">#{ticket.id}</td>
 
-                        <td>{ticket.subject}</td>
+                        <td data-label="Subject">{ticket.subject}</td>
 
-                        <td>
+                        <td data-label="Status">
                           <span
                             className={`status-badge ${ticket.status.toLowerCase()}`}
                           >
@@ -185,11 +185,11 @@ export default function CustomerDashboard() {
                           </span>
                         </td>
 
-                        <td>
+                        <td data-label="Priority">
                           {ticket.priority_name || "Pending"}
                         </td>
 
-                        <td>
+                        <td data-label="Created">
                           {new Date(
                             ticket.created_at
                           ).toLocaleDateString()}
